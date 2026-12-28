@@ -1,0 +1,1 @@
+Public LABBAYK Android download page. The application source remains in the private LABBAYK repository.
