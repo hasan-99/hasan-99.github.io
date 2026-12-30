@@ -47,7 +47,7 @@
       <h1>حمّل لَبّيك لأندرويد</h1>
     </header>
     <nav class="options" aria-label="خيارات التنزيل">
-      <a class="btn primary" id="direct" href="https://github.com/hasan-99/LABBAYK/releases/latest/download/LABBAYK.apk">
+      <a class="btn primary" id="direct" href="#download-help">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
         <span><span class="title" id="direct-title">تحميل مباشر</span><span class="sub" id="direct-sub">النسخة 1.0.3 — التنزيل يكمل إذا ضعف النت.</span></span>
       </a>
@@ -57,7 +57,8 @@
         <p id="status" role="status"></p>
         <a class="btn primary" id="save" download="LABBAYK.apk" hidden>احفظ التطبيق</a>
       </div>
-      <a class="old" id="old" href="https://github.com/hasan-99/LABBAYK/releases/latest/download/LABBAYK.apk" hidden>ما زبط؟ جرّب الرابط القديم (بدّو كاسر)</a>
+      <a class="old" id="old" href="https://play.google.com/store/apps/details?id=com.hasan99.labbayk" hidden>ما زبط؟ جرّب Google Play مع كاسر</a>
+      <p class="old" id="download-help">إذا ما بلّش التحميل، افتح نفس الرابط بمتصفح Chrome على أندرويد، أو جرّب Google Play مع كاسر.</p>
       <a class="btn store" href="https://play.google.com/store/apps/details?id=com.hasan99.labbayk">
         <svg viewBox="0 0 24 24" fill="none" stroke="#52d5a0" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5 20 12 5 20.5Z"/></svg>
         <span><span class="title">تحميل من <bdi>Google Play</bdi></span><span class="sub">فعّل الكاسر (VPN) قبل ما تفتح المتجر.</span></span>
@@ -98,14 +99,13 @@
     var REL = { dir: 'apk-21-', parts: 50, part: 524288, packed: 25692263, size: 57762397, keep: 'labbayk-apk-21' };
     var $ = function (id) { return document.getElementById(id); };
     var direct = $('direct'), panel = $('panel'), bar = panel.querySelector('progress'), save = $('save'), note = $('status'), old = $('old');
-    if (!(window.fetch && window.DecompressionStream && window.ReadableStream && window.AbortController && window.Blob && Blob.prototype.stream)) return;
     // Pages opened inside another app (a QR scanner, a chat app) cannot save files: ask for the real browser.
     if (/; wv\)/.test(navigator.userAgent)) {
       $('direct-sub').textContent = 'افتح الصفحة بمتصفح Chrome حتى ينزل الملف.';
-      direct.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end';
+      direct.href = 'intent://' + location.host + location.pathname + location.search + '#Intent;scheme=https;package=com.android.chrome;end';
       return;
     }
-    window.labbaykModern = true;
+    if (!(window.fetch && window.DecompressionStream && window.ReadableStream && window.AbortController && window.Blob && Blob.prototype.stream)) return;
     var mb = function (n) { return (n / 1e6).toFixed(1); };
     var name = function (i) { return REL.dir + ('00' + i).slice(-3); };
     var want = function (i) { return i === REL.parts - 1 ? REL.packed - REL.part * (REL.parts - 1) : REL.part; };
@@ -206,6 +206,8 @@
       } finally { busy = false; direct.style.opacity = ''; try { if (lock) lock.release(); } catch (e) { /* gone already */ } }
     }
     direct.addEventListener('click', function (event) { event.preventDefault(); run(); });
+    window.labbaykModern = true;
+    $('download-help').hidden = true;
     $('direct-sub').textContent = Math.round(REL.packed / 1e6) + ' ميغا · بدون كاسر · بيكمّل إذا انقطع النت';
     // A visit after an interrupted download says so on the button.
     var ready = 0, bytes = 0;
