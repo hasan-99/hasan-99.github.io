@@ -26,14 +26,21 @@
     .btn svg{width:27px;height:27px;flex-shrink:0}
     .primary{color:var(--ink);background:var(--green)}
     .store{color:#f7fbf5;border:1px solid #3d5c49;background:#172b20}
-    .facebook{margin-top:12px;color:#f7fbf5;border:1px solid #3d5c49;background:#14291f}
-    .order-options{display:grid;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid #3d5c49}
-    .order-options h2{margin:0;font-size:19px;color:#edffc7}
-    .order-options p{margin:0 0 2px;color:var(--muted);font-size:14px;line-height:1.55}
-    .order-call{background:#b7ff30;color:var(--ink)}
-    .order-call .sub{color:#244322}
-    .order-wa{background:#172b20;color:#f7fbf5;border:1px solid #52d5a0}
-    .order-wa svg{color:#52d5a0}
+    .order-options{margin-top:20px;padding-top:16px;border-top:1px solid #2e4538;text-align:center}
+    .order-options h2{margin:0 0 3px;font-size:17px;font-weight:800;color:#edf5ee}
+    .order-options p{margin:0 0 12px;color:#a6bcb0;font-size:12px;line-height:1.55}
+    .order-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .order-grid .btn{min-width:0;min-height:110px;padding:12px 4px 10px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;border-radius:16px;border:1px solid #304b3e;background:linear-gradient(145deg,#20382a,#172b20);color:#f7fbf5}
+    .order-grid .icon{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:#b7ff30;color:#0b1411}
+    .order-grid .icon svg{width:19px;height:19px}
+    .order-grid .order-wa .icon{background:#25d366;color:#092918}
+    .order-grid .title{font-size:14px;line-height:1.4;font-weight:800}
+    .order-grid .sub{font-size:clamp(10px,2.9vw,12px);line-height:1.4;font-weight:500;white-space:nowrap;color:#c0d0c4;font-variant-numeric:tabular-nums}
+    .order-grid .order-wa{border-color:#38684e}
+    .facebook{margin-top:10px;min-height:45px;padding:8px 11px;background:transparent;color:#a6bcb0;border:1px solid #2e4538;border-radius:12px;gap:9px;justify-content:center}
+    .facebook svg{width:17px;height:17px;fill:#79aaff}
+    .facebook .title{font-size:13px;font-weight:700;color:#d9e7dd}
+    .facebook .arrow{font-size:17px;color:#8da698;margin-inline-start:2px;line-height:1}
     .title,.sub{display:block;line-height:1.55}
     .title{font-size:17px;font-weight:800}
     .sub{font-size:14px;color:var(--muted)}
@@ -77,20 +84,22 @@
       </a>
     </nav>
     <section class="order-options" aria-label="اطلب بدون تنزيل التطبيق">
-      <h2>ما بدّك تنزّل التطبيق؟</h2>
-      <p>اطلب مباشرة بكناكر وخلّي المشوار علينا.</p>
+      <h2>اطلب بدون تطبيق</h2>
+      <p>اختار الطريقة اللي بتريحك</p>
+      <div class="order-grid">
       <a class="btn order-call" href="tel:+963938797237">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.7 3.2a2 2 0 0 1-.6 2.1L8 10.3a16 16 0 0 0 5.7 5.7l1.3-1.2a2 2 0 0 1 2.1-.6l3.2.7a2 2 0 0 1 1.7 2Z"/></svg>
-        <span><span class="title">اطلب باتصال</span><span class="sub"><bdi dir="ltr">0938 797 237</bdi></span></span>
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.7 3.2a2 2 0 0 1-.6 2.1L8 10.3a16 16 0 0 0 5.7 5.7l1.3-1.2a2 2 0 0 1 2.1-.6l3.2.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+        <span><span class="title">اتصل فينا</span><span class="sub"><bdi dir="ltr">0938 797 237</bdi></span></span>
       </a>
       <a class="btn order-wa" href="https://wa.me/35799260049?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%84%D9%8E%D8%A8%D9%91%D9%8A%D9%83%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B7%D9%84%D8%A8%20%D8%AA%D9%88%D8%B5%D9%8A%D9%84%20%D8%A8%D9%83%D9%86%D8%A7%D9%83%D8%B1." target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.6a9 9 0 0 1-13.4 7.9L3 21l1.5-4.6A9 9 0 1 1 21 11.6Z"/><path d="m8 8 2 3-1 1a9 9 0 0 0 3 3l1-1 3 2c1 0 2-1 2-2"/></svg>
-        <span><span class="title">اطلب عالواتساب</span><span class="sub"><bdi dir="ltr">+357 99 260049</bdi></span></span>
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.6a9 9 0 0 1-13.4 7.9L3 21l1.5-4.6A9 9 0 1 1 21 11.6Z"/><path d="m8 8 2 3-1 1a9 9 0 0 0 3 3l1-1 3 2c1 0 2-1 2-2"/></svg></span>
+        <span><span class="title">واتساب</span><span class="sub"><bdi dir="ltr">+357 99 260049</bdi></span></span>
       </a>
+      </div>
     </section>
     <a class="btn facebook" href="https://www.facebook.com/LabbaykSY/" target="_blank" rel="noopener noreferrer" aria-label="تابع صفحة لَبّيك على فيسبوك">
       <svg viewBox="0 0 24 24" fill="#52d5a0" aria-hidden="true"><path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.6 1.6-1.6H17V3.8c-.3 0-1.3-.1-2.4-.1-2.5 0-4.1 1.5-4.1 4.2V10H8v3h2.5v8z"/></svg>
-      <span><span class="title">تابعنا عالفيس</span><span class="sub">شوف أحدث عروض محلات كناكر 💚</span></span>
+      <span class="title">تابع عروضنا على فيسبوك</span><span class="arrow" aria-hidden="true">‹</span>
     </a>
   </main>
   <script>
